@@ -1,6 +1,8 @@
 
 # Darktide Performance Optimizations
 
+[Darktide Mod Status: Sister's Novitiate](https://discord.com/channels/1048312349867646996/1079236212239384597/1579460850614538291) - Check this thread in the darktide modding discord for a running list of broken mods for the Sister's Novitiate. 
+
 # Table of Contents
 
 - [Mods](https://github.com/thyazide/Darktide-Performance-Optimizations#mods)
