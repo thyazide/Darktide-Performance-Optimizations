@@ -365,16 +365,13 @@ texture_streamer_settings = {
 ```
 
 ```
-streaming_buffer_size = 512 
-streaming_max_open_streams = 32 
-streaming_texture_pool_size = 1536 
-surface_properties = "application_settings/global"
-texture_streamer_settings = {
-    streaming_buffer_size = 512 
-    streaming_texture_pool_size = 1536 
-
+mesh_streamer_settings = {
+    disable = false
+    eviction_timeout = 5
+    frame_time_budget = 1
+    io_buffer_budget = 20480 CHANGED
+    limit = 2000 CHANGED
 ```
-
 # `win32_settings.ini`
 
 ```
