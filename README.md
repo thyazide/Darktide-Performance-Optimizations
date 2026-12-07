@@ -165,6 +165,8 @@ Then follow the usage instructions above.
 
 [HUD Studio](https://www.nexusmods.com/warhammer40kdarktide/mods/1263) - With the ability of Hud Studio to rate limit the amount of draw calls for each part of the UI makes it invaluable as a means to claw back performance. Prior to this the hud in the game was drawn for every frame. So if your FPS was 60, the hud was being drawn once for each frame. Now it can be set to a static value (like 30, or 60), or be allowed to dynamically change up to a cap of 60 for each element independently. It also allows you to edit the hud, as its a fully visual HUD creator running live in game. Just jump in the meatgrinder, hit F3 and check it out. 
 
+[UI Throttle](https://www.nexusmods.com/warhammer40kdarktide/mods/1386) - This is an alternative to HUD Studio, it applies the same type of UI rendering caps that HUD Studio has, but to the vanilla UI. From the mod page description: Reduces CPU overhead by throttling background HUD elements while keeping inputs and crosshairs at full frame rate. 
+
 [Impact VFX Limiter](https://www.nexusmods.com/warhammer40kdarktide/mods/424) - Allows the user to limit the maximum amount of flesh/armor impact VFX and surface impact VFX that can be played per frame for better performance.  
 
 Also allows the user to simplify the blood decal casting behavior and the VFX of enemy fire attacks to be more performance friendly.
@@ -258,6 +260,8 @@ GC step multiple = 5.0
 
 ## Optional Mods
 
+[No More Gunfire VFX](https://www.nexusmods.com/warhammer40kdarktide/mods/1670 ) - From the mod page description: Removes gunfire, tracer, charge, flame, lightning, and impact spark VFX from player ranged weapons
+
 [Zealot Fire Particle Swap](https://www.nexusmods.com/warhammer40kdarktide/mods/230) - Allows you to configure the particle effects for Zealot fire grenades to make them distinct from bomber grenades. 
 
 ```
@@ -285,7 +289,7 @@ Commands are entered into the system via the chat dialog box.
 **Recommendations:**
 Use the same sensitivity value for all 3 sliders. The game correctly scales sensitivity by the tangent of `FOV/2` by default. This is opposed to many games simply scaling by `FOV/2`. Zoom is the ratio of focal lengths, not fields of view. Scaling sensitivity by the tangent of `FOV/2` properly emulates the ratio of focal lengths.
 
-[Clean Kills](https://www.nexusmods.com/warhammer40kdarktide/mods/979) - Removes corpses for higher fps. Good for minimum spec PCs. 
+[Clean Kills](https://www.nexusmods.com/warhammer40kdarktide/mods/979) - Removes corpses for higher fps. Good for minimum spec PCs. This can also be done via the performance tweaks mod that edits in the INI changes engine itself. The link for that mod is in the INI Edits section.
 ## Launcher Skip
 
 [Launcher Skip](https://www.nexusmods.com/warhammer40kdarktide/mods/131) - instructions for usage taken from the nexus mods page, reformatted for clarity, below.
@@ -339,26 +343,38 @@ Find and replace the `feedback_streamer_settings` and `streaming_buffer_size` se
 ```
 feedback_streamer_settings = {
 	feedback_buffer_size = 4
-	max_age_out_tiles_per_frame = 16 
-	max_streaming_tiles_per_frame = 16 
+	max_age_out_tiles_per_frame = 8 
+	max_streaming_tiles_per_frame = 8 
 	max_texture_pool_size = 1024
 	max_write_feedback_threshold = 0.009
 	min_write_feedback_threshold = 0.005
 	staging_buffer_size = 4
 	threaded_streamer = true
 	tile_age_out_time_ms = 5000
-	tile_staging_buffer_size = 128 
+	tile_staging_buffer_size = 64 
 `````
 
 ```
-streaming_buffer_size = 32
-streaming_max_open_streams = 38 
-streaming_texture_pool_size = 1024
+streaming_buffer_size = 512
+streaming_max_open_streams = 32 
+streaming_texture_pool_size = 1536
 surface_properties = "application_settings/global"
 texture_streamer_settings = {
-	streaming_buffer_size = 128 
-	streaming_texture_pool_size = 1024 
+	streaming_buffer_size = 512 
+	streaming_texture_pool_size = 1536 
 ```
+
+```
+streaming_buffer_size = 512 
+streaming_max_open_streams = 32 
+streaming_texture_pool_size = 1536 
+surface_properties = "application_settings/global"
+texture_streamer_settings = {
+    streaming_buffer_size = 512 
+    streaming_texture_pool_size = 1536 
+
+```
+
 # `win32_settings.ini`
 
 ```
@@ -514,7 +530,7 @@ GPU: AMD Radeon RX 9070 XT
 Memory: 62.47 GiB
 ```
 
-You can use the new `PROTON_USE_OPTISCALER=1` layer that is nested inside Proton-CachyOS to enable `NVIDIA Reflex` in Darktide. Install `proton-cachyos-11.0-20260703-slr-x86_64` or later using `Protonqt-up` or `Proton Plus`. Then select the new proton version in steam for your compatibility layer.
+You can use the new `PROTON_USE_OPTISCALER=1` layer that is nested inside Proton-CachyOS to enable `NVIDIA Reflex` in Darktide. Install the latest 'Proton Cachy OS' using `Protonqt-up` or `Proton Plus`. Then select the new proton version in steam for your compatibility layer.
 
 You'll have multiple choices for latency reduction using optiscaler:
 
@@ -526,17 +542,15 @@ You'll have multiple choices for latency reduction using optiscaler:
 
 - [Low Latency Layer](/images/Optiscaler-antilag2.png) launch options:
 ```
-PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.1" PROTON_ENABLE_WAYLAND=1 %command%
+PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
 ```
 
 - [XeLL](/images/Optiscaler-Xell.png) and [LatencyFlex](/images/Optiscaler-latencyflex.png) launch options: 
 ```
-PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.1" PROTON_ENABLE_WAYLAND=1 %command%
+PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
 ```
 
 For any of the configuration types open the VRR Frame Cap Calculator and click `Set as FPS Limit` then click `Apply Limit`. This is important as it helps to properly pace frames going out to your monitor using VRR. Then save settings at the bottom fo the Optiscaler window. 
-
-Change the `FOV & Camera Values` adjust the `Vert. FOV` to the value you use in game. 
 
 `PROTON_ENABLE_WAYLAND=1` Disables steam input and the steam overlay. Remove this if you need to use steam input. The game itself has its own friends list where you can invite people to party, or you can alt+tab to the steam friends list on the desktop to send invites there. This will help increase framerate and 1% lows in game as well as lower latency.
 
@@ -547,9 +561,9 @@ Change the `FOV & Camera Values` adjust the `Vert. FOV` to the value you use in 
 4. Set `Nvidia DLSS` to `OFF` 
 5. Set `Nvidia Reflex Low Latency` to `Enabled + BOOST` 
 6. Set `AMD FSR Upscaling Performance` to whatever level you are comfortable with. I use Performance. 
-7. Set `FSR Upscaling Version` to `4.1.1 *`
+7. Set `FSR Upscaling Version` to `4.1.2`
 
-`PROTON_FSR4_INDICATOR=1` Shows proof that the upscaler is using 4.1.1. (using the Psykhanium, or the hub. Once you are satisfied that things are working correctly in game. You can remove it from the launch options. 
+`PROTON_FSR4_INDICATOR=1` Shows proof that the upscaler is using 4.1.2. (using the Psykhanium, or the hub. Once you are satisfied that things are working correctly in game. You can remove it from the launch options. 
 
 **Scheduler changes**
 
@@ -572,10 +586,10 @@ Gaming
 **Nvidia:**
 Resolution should be set to whatever you use. You can use whatever setting for up-scaling is available, looks best, and provides the best performance for you. `Automatic` will change the internal render resolution dynamically, though it may cause stuttering. I use `performance` at 4K and it runs well and looks good. 
 
-If your card has the option to enable `Nvidia Reflex+Boost` do so. 
+If you have the option to enable `Nvidia Reflex + Boost` do so. 
 
 **AMD Radeon:**
-On AMD Radeon Based system enable `FSR 3.1` under the `Performance` section and set it to your desired upscaling setting. I use `Performance` on my 9070XT at 4k and it looks good and runs well. Though I would recommend finding the specific setting that works best for your hardware and has the desired fidelity. 
+On AMD Radeon Based system enable `FSR 4.1.2` under the `Performance` section and set it to your desired upscaling setting. I use `Performance` on my 9070XT at 4k and it looks good and runs well. Though I would recommend finding the specific setting that works best for your hardware and has the desired fidelity. 
 
 ```
 Framerate Cap = unlimited
@@ -719,5 +733,7 @@ Some attributions may not appear within the body of the document as I have time 
 - [HUD Studio](https://www.nexusmods.com/warhammer40kdarktide/mods/1263) - malevhf
 - [Servo-ModQuisitor-2](https://www.nexusmods.com/warhammer40kdarktide/mods/139) - xsSplater
 - [Performance Tweaks](https://www.nexusmods.com/warhammer40kdarktide/mods/1587) - alphago42
+- [UI Throttle](https://www.nexusmods.com/warhammer40kdarktide/mods/1386) - indicabunny
+- [No More Gunfire VFX](https://www.nexusmods.com/warhammer40kdarktide/mods/1670 ) - alphago42
 
 Thank you to everyone on this list, without their hard work and dedication this document would not be possible. 
