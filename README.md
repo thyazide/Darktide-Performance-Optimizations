@@ -3,6 +3,17 @@
 
 [Darktide Mod Status: Sister's Novitiate](https://discord.com/channels/1048312349867646996/1079236212239384597/1579460850614538291) - Check this thread in the darktide modding discord for a running list of broken mods for the Sister's Novitiate. 
 
+```
+If your game crashes whenever you join a game as Novitiate, and you are using an Nvidia 50 series gpu:
+
+1. Go to Options
+2. Interface
+3. Scroll down to the bottom
+4. Enable "Show Faith on Crosshair" option
+
+You shouldn't need to change drivers with this fix/workaround.
+```
+
 # Table of Contents
 
 - [Mods](https://github.com/thyazide/Darktide-Performance-Optimizations#mods)
