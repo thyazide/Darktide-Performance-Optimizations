@@ -382,8 +382,8 @@ mesh_streamer_settings = {
     disable = false
     eviction_timeout = 5
     frame_time_budget = 1
-    io_buffer_budget = 20480 CHANGED
-    limit = 2000 CHANGED
+    io_buffer_budget = 20480 
+    limit = 2000 
 ```
 # `win32_settings.ini`
 
