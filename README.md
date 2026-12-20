@@ -552,17 +552,19 @@ You'll have multiple choices for latency reduction using optiscaler:
 
 - [Low Latency Layer](/images/Optiscaler-antilag2.png) launch options:
 ```
-PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
+PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" %command%
 ```
 
 - [XeLL](/images/Optiscaler-Xell.png) and [LatencyFlex](/images/Optiscaler-latencyflex.png) launch options: 
 ```
-PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
+PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" %command%
 ```
 
 For any of the configuration types open the VRR Frame Cap Calculator and click `Set as FPS Limit` then click `Apply Limit`. This is important as it helps to properly pace frames going out to your monitor using VRR. Then save settings at the bottom fo the Optiscaler window. 
 
-`PROTON_ENABLE_WAYLAND=1` Disables steam input and the steam overlay. Remove this if you need to use steam input. The game itself has its own friends list where you can invite people to party, or you can alt+tab to the steam friends list on the desktop to send invites there. This will help increase framerate and 1% lows in game as well as lower latency.
+~~`PROTON_ENABLE_WAYLAND=1` Disables steam input and the steam overlay. Remove this if you need to use steam input. The game itself has its own friends list where you can invite people to party, or you can alt+tab to the steam friends list on the desktop to send invites there. This will help increase framerate and 1% lows in game as well as lower latency.~~
+
+Removing This section for now as it appears that using wayland causes issues with framerate. I'll update this section later as new versions come out in the future and I've had a chance to retest. 
 
 **In-Game Video Options:**
 1. Hit Escape 
