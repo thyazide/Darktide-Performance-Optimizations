@@ -127,8 +127,8 @@ If you want to have mods automatically enabled after each update you can use [dt
 
 1. Extract the archive into the Darktide folder:
 	 
-	`*\Steam\steamapps\common\Warhammer 40,000 DARKTIDE\`
-	https://www.nexusmods.com/warhammer40kdarktide/mods/139
+`*\Steam\steamapps\common\Warhammer 40,000 DARKTIDE\`
+
 1. Make `toggle_dt_mod_autopatch.cmd` executable if you're using Linux. If you are on windows skip to the next step.
 2. Then double click `toggle_dt_mod_autopatch.cmd`, or run the file from the terminal of your choice (Linux) to enable mods. 
 
