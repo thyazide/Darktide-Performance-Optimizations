@@ -204,9 +204,9 @@ Set all settings to OFF.
 
 - [Config file export](https://github.com/thyazide/Darktide-Performance-Optimizations/blob/main/modconfigchunks/clear_smoke.export.config) 
 
-~~[I Wanna See](https://www.nexusmods.com/warhammer40kdarktide/mods/371) - Removes Psyker bubble fx, but retains the large circle on the ground. Also is able to remove a lot of effects that can hurt performance from the rest of the Psykers kit, fire, lighting etc.~~
+[I Wanna See](https://www.nexusmods.com/warhammer40kdarktide/mods/371) - Removes Psyker bubble fx, but retains the large circle on the ground. Also is able to remove a lot of effects that can hurt performance from the rest of the Psykers kit, fire, lighting etc.
 
-**This mod has not been updated for Sisters Novitiate update.**
+**This mod has not been officially updated for Sisters Novitiate, however there is a fix [in the modding discord.](https://discord.com/channels/1048312349867646996/1079236212239384597/1580411712195141633) Download the file and place it in `*/SteamLibrary/steamapps/common/Warhammer 40,000 DARKTIDE/mods/i_wanna_see/scripts/mods/i_wanna_see/` replacing the existing file.** 
 
 - [Config file export](https://github.com/thyazide/Darktide-Performance-Optimizations/blob/main/modconfigchunks/i_wanna_see.export.config)
 
@@ -554,19 +554,17 @@ You'll have multiple choices for latency reduction using optiscaler:
 
 - [Low Latency Layer](/images/Optiscaler-antilag2.png) launch options:
 ```
-PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" %command%
+PROTON_FSR4_INDICATOR=1 ENABLE_LAYER_MESA_ANTI_LAG=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
 ```
 
 - [XeLL](/images/Optiscaler-Xell.png) and [LatencyFlex](/images/Optiscaler-latencyflex.png) launch options: 
 ```
-PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" %command%
+PROTON_FSR4_INDICATOR=1 PROTON_USE_OPTISCALER=1 PROTON_FSR4_UPGRADE="4.1.2" PROTON_ENABLE_WAYLAND=1 %command%
 ```
 
 For any of the configuration types open the VRR Frame Cap Calculator and click `Set as FPS Limit` then click `Apply Limit`. This is important as it helps to properly pace frames going out to your monitor using VRR. Then save settings at the bottom fo the Optiscaler window. 
 
-~~`PROTON_ENABLE_WAYLAND=1` Disables steam input and the steam overlay. Remove this if you need to use steam input. The game itself has its own friends list where you can invite people to party, or you can alt+tab to the steam friends list on the desktop to send invites there. This will help increase framerate and 1% lows in game as well as lower latency.~~
-
-Removing This section for now as it appears that using wayland causes issues with framerate. I'll update this section later as new versions come out in the future and I've had a chance to retest. 
+`PROTON_ENABLE_WAYLAND=1` Disables steam input and the steam overlay. Remove this if you need to use steam input. The game itself has its own friends list where you can invite people to party, or you can alt+tab to the steam friends list on the desktop to send invites there. This will help increase framerate and 1% lows in game as well as lower latency.
 
 **In-Game Video Options:**
 1. Hit Escape 
