@@ -53,7 +53,7 @@ Mods are not required, but are highly advisable as they can provide a sizable pe
 
 It is recommended that you create a [Nexus Mods Account](https://users.nexusmods.com/register) to take advantage of these programs.
 
- [Servo-ModQuisitor 2](https://www.nexusmods.com/warhammer40kdarktide/mods/139) - (Linux/Windows) SMQ2 is a mod manager specifically for darktide, if you've used something like `Nexus Mod Manger` in the past to handle other games in the past. This should be right up your alley.  It will handle the installation of `DML` and `DMF` for you, and generate the required mod load order file. You get browser integration for a simple click to download/install. 
+ [Servo-ModQuisitor 2](https://www.nexusmods.com/warhammer40kdarktide/mods/139) - (Linux/Windows) SMQ2 is a mod manager specifically for Darktide, if you've used something like `Nexus Mod Manger` in the past to handle other games in the past. This should be right up your alley.  It will handle the installation of `DML` and `DMF` for you, and generate the required mod load order file. You get browser integration for a simple click to download/install. 
  
 From the Nexus description page: 
 > **Features** 
@@ -204,7 +204,9 @@ Set all settings to OFF.
 
 - [Config file export](https://github.com/thyazide/Darktide-Performance-Optimizations/blob/main/modconfigchunks/clear_smoke.export.config) 
 
-[I Wanna See](https://www.nexusmods.com/warhammer40kdarktide/mods/371) - Removes Psyker bubble fx, but retains the large circle on the ground. Also is able to remove a lot of effects that can hurt performance from the rest of the Psykers kit, fire, lighting etc.
+~~[I Wanna See](https://www.nexusmods.com/warhammer40kdarktide/mods/371) - Removes Psyker bubble fx, but retains the large circle on the ground. Also is able to remove a lot of effects that can hurt performance from the rest of the Psykers kit, fire, lighting etc.~~
+
+**This mod has not been updated for Sisters Novitiate update.**
 
 - [Config file export](https://github.com/thyazide/Darktide-Performance-Optimizations/blob/main/modconfigchunks/i_wanna_see.export.config)
 
